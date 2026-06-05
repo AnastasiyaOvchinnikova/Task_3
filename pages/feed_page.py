@@ -2,6 +2,7 @@ import allure
 from selenium.webdriver.support import expected_conditions as EC
 from pages.base_page import BasePage
 from locators.feed_page_locators import FeedPageLocators
+from selenium.webdriver.support.wait import WebDriverWait
 
 
 class FeedPage(BasePage):
@@ -37,3 +38,13 @@ class FeedPage(BasePage):
     @allure.step("Получить номер заказа в разделе 'В работе'")
     def get_order_in_work(self):
         return self.get_text(FeedPageLocators.ORDER_IN_WORK)
+    
+    @allure.step("Проверить, отображается ли модальное окно заказа")
+    def is_order_modal_displayed(self):
+        try:
+            WebDriverWait(self.driver, 10).until(
+                EC.visibility_of_element_located(FeedPageLocators.ORDER_MODAL)
+            )
+            return True
+        except:
+            return False

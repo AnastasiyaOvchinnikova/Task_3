@@ -10,7 +10,12 @@ class ResetPasswordPage(BasePage):
 
     @allure.step("Кликнуть на кнопку показать/скрыть пароль")
     def click_show_password_button(self):
-        self.click(ResetPasswordPageLocators.SHOW_PASSWORD_BUTTON)
+        while True:
+            try:
+                self.click(ResetPasswordPageLocators.SHOW_PASSWORD_BUTTON)
+                return
+            except:
+                pass
 
     @allure.step("Получить тип поля пароля")
     def get_password_field_type(self):
@@ -29,3 +34,13 @@ class ResetPasswordPage(BasePage):
     def is_save_button_displayed(self):
         return self.is_displayed(ResetPasswordPageLocators.SAVE_BUTTON)
     
+    @allure.step("Проверить, активно ли поле пароля (подсвечено)")
+    def is_password_field_active(self):
+        """Проверяет, стало ли поле активным после клика по кнопке 'глазик'"""
+        try:
+            self.wait.until(
+                EC.visibility_of_element_located(ResetPasswordPageLocators.ACTIVE_PASSWORD_FIELD)
+            )
+            return True
+        except:
+            return False

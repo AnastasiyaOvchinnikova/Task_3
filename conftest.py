@@ -55,7 +55,9 @@ def browser(request):
         
         # Отключаем уведомления
         options.set_preference("dom.webnotifications.enabled", False)
-        driver = webdriver.Firefox(service=FirefoxService(GeckoDriverManager().install()), options=options)
+        geckodriver_path = r"D:\practicum\Project\Task_3\geckodriver.exe"
+        driver = webdriver.Firefox(service=FirefoxService(geckodriver_path), options=options)
+        #driver = webdriver.Firefox(service=FirefoxService(GeckoDriverManager().install()), options=options)
         
     else:
         raise ValueError(f"Unsupported browser: {browser_name}")

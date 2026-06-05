@@ -27,12 +27,10 @@ class TestMainFunctionality:
 
     @allure.title("Клик на ингредиент — открывается всплывающее окно с деталями")
     def test_click_ingredient_opens_modal(self, browser):
-        main_page = MainPage(browser)
-        
+        main_page = MainPage(browser)     
         main_page.click_bun_ingredient()
-        modal = main_page.wait_for_ingredient_modal()
-        
-        assert modal.is_displayed()
+        modal_displayed = main_page.is_ingredient_modal_displayed()
+        assert modal_displayed
 
     @allure.title("Всплывающее окно закрывается кликом по крестику")
     def test_close_modal_by_cross(self, browser):

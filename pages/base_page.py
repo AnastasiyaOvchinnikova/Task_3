@@ -1,5 +1,6 @@
 import allure
 from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
@@ -68,3 +69,35 @@ class BasePage:
         return self.wait.until(
             EC.visibility_of_element_located(locator)
         )
+    
+    @allure.step("Нажать клавишу ESC")
+    def press_escape(self):
+        """Нажимает клавишу ESC"""
+        try:
+            body = self.driver.find_element(By.TAG_NAME, "body")
+            body.send_keys(Keys.ESCAPE)
+        except:
+            pass
+
+
+    @allure.step("Получить название браузера")
+    def get_browser_name(self):
+        return self.driver.capabilities["browserName"].lower()
+    
+    @allure.step("Выполнить скрипт")
+    def execute_script(self, script, *args):
+        return self.driver.execute_script(script, *args)
+
+    @allure.step("Прокрутить к элементу")
+    def scroll_to_element(self, element):
+        self.execute_script("arguments[0].scrollIntoView({block: 'center', behavior: 'instant'});", element)
+
+    @allure.step("Перетащить элемент")
+    def drag_and_drop_element(self, source, target):
+        from seletools.actions import drag_and_drop
+        drag_and_drop(self.driver, source, target)
+
+    @allure.step("Навести мышь на элемент и кликнуть")
+    def move_to_element_and_click(self, element):
+        from selenium.webdriver.common.action_chains import ActionChains
+        ActionChains(self.driver).move_to_element(element).click().perform()

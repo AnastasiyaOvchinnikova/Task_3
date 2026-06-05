@@ -42,25 +42,19 @@ class TestPasswordRecovery:
         assert reset_page.is_save_button_displayed()
 
     @allure.title("Клик по кнопке показать/скрыть пароль делает поле активным")
-    def test_show_password_button_changes_field_type(self, browser, auth_user):
+    def test_show_password_button_highlights_field(self, browser, auth_user):
         main_page = MainPage(browser)
-        
         main_page.click_personal_account()
         login_page = LoginPage(browser)
         login_page.click_forgot_password_link()
-        
         forgot_page = ForgotPasswordPage(browser)
         reset_page = ResetPasswordPage(browser)
-        
+
         forgot_page.enter_email(auth_user["email"])
         forgot_page.click_recover_button()
-        
+
         reset_page.wait_for_visibility(ResetPasswordPageLocators.PASSWORD_INPUT)
-        
-        initial_type = reset_page.get_password_field_type()
-        assert initial_type == "password"
-        
+
         reset_page.click_show_password_button()
-        
-        new_type = reset_page.get_password_field_type()
-        assert new_type == "text"
+    
+        assert reset_page.is_password_field_active(), "Поле не стало активным после клика по кнопке 'глазик'"

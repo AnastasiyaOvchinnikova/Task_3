@@ -1,6 +1,4 @@
 import allure
-from selenium.webdriver.common.by import By
-from selenium.webdriver.common.keys import Keys
 from pages.base_page import BasePage
 from locators.login_page_locators import LoginPageLocators
 
@@ -30,12 +28,7 @@ class LoginPage(BasePage):
         self.enter_email(email)
         self.enter_password(password)
         self.click_login_button()
-        
-        try:
-            body = self.driver.find_element(By.TAG_NAME, "body")
-            body.send_keys(Keys.ESCAPE)
-        except:
-            pass
+        self.press_escape()
 
     @allure.step("Проверить, что отображается кнопка «Войти»")
     def is_login_button_displayed(self):

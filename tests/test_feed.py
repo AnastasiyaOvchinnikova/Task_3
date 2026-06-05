@@ -16,10 +16,8 @@ class TestFeed:
         feed_page.wait_for_feed_load()
         
         feed_page.click_first_order()
-        feed_page.wait_for_order_modal()
-        
-        modal = feed_page.wait_for_order_modal()
-        assert modal.is_displayed()
+        modal_displayed = feed_page.is_order_modal_displayed()
+        assert modal_displayed
 
     @allure.title("Заказы пользователя из «Истории заказов» отображаются в ленте")
     def test_user_orders_appear_in_feed(self, browser, login_and_add_ingredients):
